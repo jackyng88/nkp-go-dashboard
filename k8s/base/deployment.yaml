@@ -27,7 +27,7 @@ spec:
             - name: PORT
               value: "8080"
             - name: BANNER
-              value: "New banner text"
+              value: "🎉 Message from Jacky"
           readinessProbe:
             httpGet:
               path: /readyz

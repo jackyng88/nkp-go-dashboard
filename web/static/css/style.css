@@ -48,6 +48,17 @@ body {
 }
 .brand h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
 .subtitle { color: var(--muted); font-size: 13px; margin-top: 2px; }
+.banner {
+  margin-top: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgba(124,92,255,0.25), rgba(34,211,238,0.25));
+  border: 1px solid rgba(124,92,255,0.5);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
 .badge {
   display: flex; align-items: center; gap: 8px;
   padding: 8px 14px; border-radius: 999px;

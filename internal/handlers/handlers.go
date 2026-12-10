@@ -26,6 +26,7 @@ type statusResponse struct {
 	Version       string  `json:"version"`
 	Commit        string  `json:"commit"`
 	BuildDate     string  `json:"build_date"`
+	Banner        string  `json:"banner"`
 	Uptime        string  `json:"uptime"`
 	UptimeSeconds float64 `json:"uptime_seconds"`
 	Requests      int64   `json:"requests"`
@@ -34,6 +35,13 @@ type statusResponse struct {
 	GoVersion     string  `json:"go_version"`
 	Hostname      string  `json:"hostname"`
 	Timestamp     string  `json:"timestamp"`
+}
+
+func banner() string {
+	if v := os.Getenv("BANNER"); v != "" {
+		return v
+	}
+	return "Hello from NKP GitOps!"
 }
 
 func (s *Stats) Status(w http.ResponseWriter, r *http.Request) {
@@ -46,6 +54,7 @@ func (s *Stats) Status(w http.ResponseWriter, r *http.Request) {
 		Version:       version.Version,
 		Commit:        version.Commit,
 		BuildDate:     version.Date,
+		Banner:        banner(),
 		Uptime:        time.Since(s.startTime).Round(time.Second).String(),
 		UptimeSeconds: time.Since(s.startTime).Seconds(),
 		Requests:      s.requests.Load(),
@@ -80,6 +89,7 @@ func (s *Stats) Dashboard(tmpl *template.Template) http.HandlerFunc {
 		data := map[string]any{
 			"Version": version.Version,
 			"Commit":  version.Commit,
+			"Banner":  banner(),
 		}
 		if err := tmpl.Execute(w, data); err != nil {
 			http.Error(w, err.Error(), http.StatusInternalServerError)

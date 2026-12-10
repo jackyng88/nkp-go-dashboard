@@ -27,7 +27,7 @@ spec:
             - name: PORT
               value: "8080"
             - name: BANNER
-              value: "Hello from NKP GitOps!"
+              value: "🚀 Updated via GitOps!"
           readinessProbe:
             httpGet:
               path: /readyz

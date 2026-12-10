@@ -1,0 +1,13 @@
+# Project-scoped continuous delivery (GitOps) for NKP.
+# Apply in the project namespace on the management cluster; Flux reconciles on
+# the targeted workload clusters via KubeFed.
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: nkp-go-dashboard
+  namespace: demo-apps
+spec:
+  interval: 5m
+  url: https://github.com/jackyng88/nkp-go-dashboard.git
+  ref:
+    branch: main

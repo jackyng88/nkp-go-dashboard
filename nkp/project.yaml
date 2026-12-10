@@ -1,0 +1,13 @@
+# Example NKP Project inside the workspace.
+# Targets a single workload cluster via the auto-label NKP sets on KubeFedCluster.
+apiVersion: workspaces.kommander.mesosphere.io/v1alpha1
+kind: Project
+metadata:
+  name: demo-apps
+  namespace: demo-workspace
+spec:
+  namespaceName: demo-apps
+  placement:
+    clusterSelector:
+      matchLabels:
+        kommander.d2iq.io/cluster-name: demo-wkl-01

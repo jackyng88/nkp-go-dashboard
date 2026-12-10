@@ -1,0 +1,14 @@
+# Flux GitRepository: points at this repository.
+# Apply on the management cluster (federated) or directly on a workload cluster.
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: nkp-go-dashboard
+  namespace: flux-system
+spec:
+  interval: 5m
+  url: https://github.com/jackyng88/nkp-go-dashboard.git
+  ref:
+    branch: main
+  # secretRef:
+  #   name: git-credentials   # create if the repo is private

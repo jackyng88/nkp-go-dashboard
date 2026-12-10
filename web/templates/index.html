@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NKP Go Dashboard</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="bg"></div>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">☸</span>
+      <div>
+        <h1>NKP Go Dashboard</h1>
+        <p class="subtitle">Containerized Go web app &middot; deployed on Kubernetes via NKP GitOps</p>
+      </div>
+    </div>
+    <div class="badge">
+      <span class="dot"></span>
+      <span>Live</span>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card card-wide">
+      <div class="card-head">
+        <h2>Overview</h2>
+        <span class="muted">Real-time process metrics</span>
+      </div>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-label">Uptime</div>
+          <div class="metric-value" id="uptime">--</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Requests</div>
+          <div class="metric-value" id="requests">0</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Goroutines</div>
+          <div class="metric-value" id="goroutines">0</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Memory</div>
+          <div class="metric-value" id="memory">0 MB</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Request Traffic</h2>
+        <span class="muted">Last 30 samples</span>
+      </div>
+      <canvas id="chart" width="420" height="160"></canvas>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Build Info</h2>
+        <span class="muted">Version metadata</span>
+      </div>
+      <dl class="info">
+        <dt>Version</dt><dd>{{.Version}}</dd>
+        <dt>Commit</dt><dd class="mono">{{.Commit}}</dd>
+        <dt>Go</dt><dd id="goversion">--</dd>
+        <dt>Host</dt><dd id="hostname">--</dd>
+        <dt>Time</dt><dd id="timestamp">--</dd>
+      </dl>
+    </section>
+
+    <section class="card card-wide">
+      <div class="card-head">
+        <h2>Endpoints</h2>
+        <span class="muted">Health &amp; API</span>
+      </div>
+      <div class="endpoints">
+        <a class="ep" href="/healthz" target="_blank"><code>GET /healthz</code><span>Liveness probe</span></a>
+        <a class="ep" href="/readyz" target="_blank"><code>GET /readyz</code><span>Readiness probe</span></a>
+        <a class="ep" href="/api/status" target="_blank"><code>GET /api/status</code><span>JSON metrics</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>NKP Go Dashboard &middot; github.com/jackyng88/nkp-go-dashboard</span>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

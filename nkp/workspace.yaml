@@ -1,0 +1,8 @@
+# Example NKP Workspace (apply on the management cluster).
+apiVersion: workspaces.kommander.mesosphere.io/v1alpha1
+kind: Workspace
+metadata:
+  name: demo-workspace
+  namespace: kommander
+spec:
+  namespaceName: demo-workspace

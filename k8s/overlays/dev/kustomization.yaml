@@ -10,4 +10,4 @@ patches:
 
 images:
   - name: ghcr.io/jackyng88/nkp-go-dashboard
-    newTag: latest
+    newTag: d8cdf9359be8bd283fd318c0a8c888f1031dcd16
